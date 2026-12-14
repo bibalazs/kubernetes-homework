@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: kp4cgq
+data:
+  default.conf: |
+    server {
+        listen 80;
+
+        location = / {
+            root /usr/share/nginx/html;
+            index index.html;
+        }
+        
+        location /api/ {
+            proxy_pass http://python-backend:8080;
+        }
+
+        location = /health {
+            proxy_pass http://python-backend:8080;
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Kubernetes Homework - Bakóczai-Ihrig Balázs</title>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+        button { padding: 10px 16px; margin: 6px 6px 6px 0; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 16px; border-radius: 6px; overflow-x: auto; }
+      </style>
+    </head>
+    <body>
+      <h1>Kubernetes Homework - Bakóczai-Ihrig Balázs</h1>
+      <p>Version 1.0 - Nginx Frontend + Python Backend</p>
+
+      <div>
+        <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+        <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+        <button onclick="callApi('/api/compute?seconds=3')">Run Compute 3s (/api/compute)</button>
+      </div>
+
+      <h3>Response:</h3>
+      <pre id="output"></pre>
+
+      <script>
+        async function callApi(path) {
+          const out = document.getElementById('output');
+          out.textContent = 'Loading ' + path + '...';
+          try {
+            const res = await fetch(path);
+            const text = await res.text();
+            out.textContent = text;
+          } catch (err) {
+            out.textContent = 'Error: ' + err;
+          }
+        }
+      </script>
+    </body>
+    </html>
