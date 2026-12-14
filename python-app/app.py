@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
-APP_VERSION = "1.0"
+APP_VERSION = "2.0"
 
 
 def compute_primes(duration_seconds: float) -> tuple[int, float]:
@@ -38,7 +38,7 @@ def compute_primes(duration_seconds: float) -> tuple[int, float]:
 @app.route("/api/message", methods=["GET"])
 def get_message():
     return jsonify({
-        "message": "Hello from Python!",
+        "message": "Hello from Python! v2.0",
         "application": "Kubernetes homework"
     }), 200
 
