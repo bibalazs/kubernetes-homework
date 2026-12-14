@@ -5,6 +5,6 @@ metadata:
   namespace: kp4cgq
 data:
   BACKEND_URL: "http://python-backend:8080"
-  REQUEST_INTERVAL: "5"
-  COMPUTE_DURATION: "0.75"
+  REQUEST_INTERVAL: "6"
+  COMPUTE_DURATION: "1"
   CONCURRENT_REQUESTS: "1"
